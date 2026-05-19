@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Maze Trainer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <main class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🤖 Robot Maze Trainer</h1>
+            <p class="subtitle">Reinforcement Learning Visualization & Dashboard</p>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Game Area -->
+            <div class="game-section">
+                <h2 class="section-title">🎮 Game Environment</h2>
+                <div id="gameContainer" class="game-container">
+                    <canvas id="gameCanvas" width="600" height="600"></canvas>
+                </div>
+            </div>
+
+            <!-- Quick Stats Sidebar -->
+            <div class="stats-sidebar">
+                <div class="stat-card">
+                    <div class="stat-label">Episode</div>
+                    <div class="stat-value" id="episodeDisplay">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Steps</div>
+                    <div class="stat-value" id="stepsDisplay">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Reward</div>
+                    <div class="stat-value" id="rewardDisplay">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Time</div>
+                    <div class="stat-value" id="timeDisplay">0:00</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Status</div>
+                    <div class="stat-status">
+                        <span class="status-dot" id="statusDot"></span>
+                        <span class="status-text" id="statusText">Stopped</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Speed</div>
+                    <input type="range" id="speedSlider" min="10" max="100" step="10" value="50">
+                    <div class="speed-label" id="speedLabel">50%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Section -->
+        <section class="controls-section">
+            <h3>🎮 Controls</h3>
+            <div class="button-group">
+                <button id="startBtn" class="btn btn-start">Start</button>
+                <button id="pauseBtn" class="btn btn-pause" disabled>Pause</button>
+                <button id="resetBtn" class="btn btn-reset">Reset</button>
+            </div>
+        </section>
+
+        <!-- Dashboard & Charts -->
+        <div class="dashboard-grid">
+            <div class="dashboard-section">
+                <h3>📊 Analytics</h3>
+                <div class="charts-container">
+                    <div class="chart-wrapper">
+                        <h4>Reward Progression</h4>
+                        <canvas id="rewardChart"></canvas>
+                    </div>
+                    <div class="chart-wrapper">
+                        <h4>Episode Success Rate</h4>
+                        <canvas id="successChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Section -->
+            <div class="logs-section">
+                <h3>📜 Action Logs</h3>
+                <div id="logContainer" class="log-container">
+                    <p class="empty-logs">No actions yet...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="robot-maze-env.js"></script>
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
